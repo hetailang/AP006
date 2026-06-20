@@ -1,0 +1,35 @@
+# AP0006 root repository policy:
+# ignore everything by default and only track the minimal runnable experiment code.
+*
+
+# Git metadata/config.
+!.gitignore
+
+# Minimal experiment runner.
+!experiments/
+experiments/*
+!experiments/lyra_memory/
+experiments/lyra_memory/*
+!experiments/lyra_memory/README.md
+!experiments/lyra_memory/scripts/
+!experiments/lyra_memory/scripts/*.py
+!experiments/lyra_memory/scripts/*.sh
+!experiments/lyra_memory/configs/
+!experiments/lyra_memory/configs/pagoda_prompt.txt
+
+# Keep generated Python artifacts ignored even under unignored script dirs.
+__pycache__/
+*.py[cod]
+
+# Local-only heavy or environment-specific content.
+.venv/
+.agents/
+lyra/
+reference/
+experiments/lyra_memory/runs/
+experiments/lyra_memory/metrics/
+experiments/lyra_memory/figures/
+experiments/lyra_memory/notes/
+experiments/lyra_memory/report_draft.md
+experiments/lyra_memory/final_report_materials.md
+experiments/lyra_memory/configs/run_matrix.csv
