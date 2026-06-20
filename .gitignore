@@ -1,21 +1,63 @@
 # AP0006 root repository policy:
-# ignore everything by default and only track the minimal runnable experiment code.
+# Track only the runnable experiment code, report-ready evidence, main-run
+# records/videos, presentation source, and the final presentation PDF.
+# Keep local environments, model/vendor code, discarded exploratory runs,
+# dependency installs, and heavyweight rebuildable outputs ignored.
 *
 
 # Git metadata/config.
 !.gitignore
 
-# Minimal experiment runner.
+# Experiment records, main evidence, videos, and report materials.
 !experiments/
 experiments/*
 !experiments/lyra_memory/
 experiments/lyra_memory/*
 !experiments/lyra_memory/README.md
-!experiments/lyra_memory/scripts/
-!experiments/lyra_memory/scripts/*.py
-!experiments/lyra_memory/scripts/*.sh
+!experiments/lyra_memory/final_report_materials.md
+!experiments/lyra_memory/report_draft.md
 !experiments/lyra_memory/configs/
-!experiments/lyra_memory/configs/pagoda_prompt.txt
+!experiments/lyra_memory/configs/**
+!experiments/lyra_memory/figures/
+!experiments/lyra_memory/figures/**
+!experiments/lyra_memory/metrics/
+!experiments/lyra_memory/metrics/**
+!experiments/lyra_memory/notes/
+!experiments/lyra_memory/notes/**
+!experiments/lyra_memory/scripts/
+!experiments/lyra_memory/scripts/**
+!experiments/lyra_memory/runs/
+experiments/lyra_memory/runs/*
+!experiments/lyra_memory/runs/README.md
+!experiments/lyra_memory/runs/M1_s1_forward_full_memory/
+!experiments/lyra_memory/runs/M1_s1_forward_full_memory/**
+!experiments/lyra_memory/runs/M2_s1_forward_no_cache/
+!experiments/lyra_memory/runs/M2_s1_forward_no_cache/**
+!experiments/lyra_memory/runs/M3_s1_orbit_full_memory/
+!experiments/lyra_memory/runs/M3_s1_orbit_full_memory/**
+!experiments/lyra_memory/runs/M4_s1_orbit_no_cache/
+!experiments/lyra_memory/runs/M4_s1_orbit_no_cache/**
+!experiments/lyra_memory/runs/M7_s1_orbit_full_memory_10s/
+!experiments/lyra_memory/runs/M7_s1_orbit_full_memory_10s/**
+!experiments/lyra_memory/runs/M8_s1_orbit_no_cache_10s/
+!experiments/lyra_memory/runs/M8_s1_orbit_no_cache_10s/**
+
+# GS reconstruction PLYs are >700 MB each and cannot be pushed to normal GitHub.
+experiments/lyra_memory/runs/*/videos/first_frame_gs_ours/reconstructed_scene.ply
+
+# Slidev presentation source and final exported PDF.
+!presentation/
+presentation/*
+!presentation/lyra-memory-slidev/
+presentation/lyra-memory-slidev/*
+!presentation/lyra-memory-slidev/README.md
+!presentation/lyra-memory-slidev/package.json
+!presentation/lyra-memory-slidev/slides.md
+!presentation/lyra-memory-slidev/public/
+presentation/lyra-memory-slidev/public/*
+!presentation/lyra-memory-slidev/public/images/
+!presentation/lyra-memory-slidev/public/images/*.jpg
+!presentation/lyra-memory-slidev/lyra-memory-presentation.pdf
 
 # Keep generated Python artifacts ignored even under unignored script dirs.
 __pycache__/
@@ -26,10 +68,10 @@ __pycache__/
 .agents/
 lyra/
 reference/
-experiments/lyra_memory/runs/
-experiments/lyra_memory/metrics/
-experiments/lyra_memory/figures/
-experiments/lyra_memory/notes/
-experiments/lyra_memory/report_draft.md
-experiments/lyra_memory/final_report_materials.md
-experiments/lyra_memory/configs/run_matrix.csv
+
+# Rebuildable Slidev dependencies and build/cache outputs.
+presentation/lyra-memory-slidev/node_modules/
+presentation/lyra-memory-slidev/dist/
+presentation/lyra-memory-slidev/.slidev/
+presentation/lyra-memory-slidev/*.pptx
+presentation/lyra-memory-slidev/package-lock.json
